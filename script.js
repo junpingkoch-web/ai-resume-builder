@@ -295,7 +295,14 @@
     } catch (e) { return null; }
   }
 
-  const initialUiLang = localStorage.getItem(LANG_KEY) || (function () { var n = (navigator.language || "en").toLowerCase(); return n.indexOf("zh") === 0 ? "zh" : n.indexOf("de") === 0 ? "de" : "en"; })();
+  const initialUiLang = (function () {
+    try {
+      const s = localStorage.getItem("siteLang") || localStorage.getItem(LANG_KEY);
+      if (s === "zh" || s === "en" || s === "de") return s;
+    } catch (e) {}
+    const n = (navigator.language || "en").toLowerCase();
+    return n.indexOf("zh") === 0 ? "zh" : n.indexOf("de") === 0 ? "de" : "en";
+  })();
   const state = {
     uiLang: initialUiLang,
     resumeLang: initialUiLang,
@@ -1198,10 +1205,31 @@
   document.querySelectorAll(".app-header .lang-switch .lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.uiLang = btn.dataset.lang;
-      localStorage.setItem(LANG_KEY, state.uiLang);
+      try {
+        localStorage.setItem("siteLang", state.uiLang);
+        localStorage.setItem(LANG_KEY, state.uiLang);
+      } catch (e) {}
       rerenderAll();
     });
   });
+
+  (function initThemeToggle() {
+    const toggle = document.getElementById("theme-toggle");
+    if (!toggle) return;
+    function isDark() {
+      const attr = document.documentElement.getAttribute("data-theme");
+      if (attr === "dark") return true;
+      if (attr === "light") return false;
+      return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    }
+    toggle.setAttribute("aria-pressed", isDark() ? "true" : "false");
+    toggle.addEventListener("click", () => {
+      const next = isDark() ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("siteTheme", next); } catch (e) {}
+      toggle.setAttribute("aria-pressed", next === "dark" ? "true" : "false");
+    });
+  })();
 
   const clearFormBtn = document.getElementById("clearFormBtn");
   clearFormBtn.addEventListener("click", () => {

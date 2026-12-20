@@ -1,34 +1,64 @@
 :root {
-  --bg: #12100d;
-  --bg-elevated: #1c1914;
-  --card-border: #332c22;
-  --text: #f3ede2;
-  --text-muted: #a89a80;
-  --accent: #c9a24a;
-  --accent-hover: #e0b95c;
-  --up: #4caf6a;
-  --down: #e0554a;
-  --warn-bg: #3a2a12;
-  --warn-border: #7a5a1e;
-  --warn-text: #f0cf8a;
+  --bg: #F6F4EF;
+  --bg-elevated: #FFFFFF;
+  --card-border: #DDD7CB;
+  --text: #1F1D1B;
+  --text-muted: #59544D;
+  --accent: #7A5A22;
+  --accent-hover: #9C7228;
+  --btn-bg: #2C2A29;
+  --btn-bg-hover: #1A1817;
+  --btn-ink: #FFFFFF;
+  --title-grad: linear-gradient(135deg, #2C2A29 10%, #7A5A22 100%);
+  --up: #2F7A4F;
+  --down: #B84233;
+  --warn-bg: #F7ECDF;
+  --warn-border: #D9B77A;
+  --warn-text: #6B4A12;
   --radius: 14px;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #faf7f0;
-    --bg-elevated: #ffffff;
-    --card-border: #e6ddc9;
-    --text: #201c14;
-    --text-muted: #746b57;
-    --accent: #a97f22;
-    --accent-hover: #8c6a1c;
-    --up: #2f8f52;
-    --down: #c8493d;
-    --warn-bg: #fdf1d6;
-    --warn-border: #e6c579;
-    --warn-text: #6b4e0f;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151412;
+    --bg-elevated: #1E1C19;
+    --card-border: #38332C;
+    --text: #F2EFE9;
+    --text-muted: #B2AAA0;
+    --accent: #D4B26A;
+    --accent-hover: #E6C885;
+    --btn-bg: #C6A154;
+    --btn-bg-hover: #D6B46B;
+    --btn-ink: #171512;
+    --title-grad: linear-gradient(135deg, #F2E3C2 10%, #D4B26A 100%);
+    --up: #5CB686;
+    --down: #E07060;
+    --warn-bg: #2E2414;
+    --warn-border: #7A5A22;
+    --warn-text: #F0CF8A;
+    color-scheme: dark;
   }
+}
+
+:root[data-theme="dark"] {
+  --bg: #151412;
+  --bg-elevated: #1E1C19;
+  --card-border: #38332C;
+  --text: #F2EFE9;
+  --text-muted: #B2AAA0;
+  --accent: #D4B26A;
+  --accent-hover: #E6C885;
+  --btn-bg: #C6A154;
+  --btn-bg-hover: #D6B46B;
+  --btn-ink: #171512;
+  --title-grad: linear-gradient(135deg, #F2E3C2 10%, #D4B26A 100%);
+  --up: #5CB686;
+  --down: #E07060;
+  --warn-bg: #2E2414;
+  --warn-border: #7A5A22;
+  --warn-text: #F0CF8A;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -70,7 +100,7 @@ body {
   line-height: 1.1;
   font-weight: 800;
   letter-spacing: -0.01em;
-  background: linear-gradient(135deg, var(--accent-hover) 10%, var(--accent) 60%, #efc873 100%);
+  background: var(--title-grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -116,15 +146,31 @@ body {
 
 .icon-btn.help-btn-3d {
   border: none;
-  background: linear-gradient(145deg, var(--accent-hover), var(--accent));
-  color: #1a1408;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
   box-shadow:
-    0 3px 0 color-mix(in srgb, var(--accent) 55%, black),
-    0 6px 10px rgba(0, 0, 0, 0.28);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+    0 3px 0 color-mix(in srgb, var(--btn-bg) 55%, black),
+    0 6px 10px rgba(0, 0, 0, 0.22);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
 }
 
-.icon-btn.help-btn-3d:hover { color: #1a1408; transform: translateY(-2px); }
+.icon-btn.help-btn-3d:hover { background: var(--btn-bg-hover); color: var(--btn-ink); transform: translateY(-2px); }
+
+.theme-toggle svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.theme-toggle .icon-sun { display: none; }
+
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
+}
 
 .lang-switch {
   display: flex;
@@ -148,8 +194,8 @@ body {
 }
 
 .lang-btn.active {
-  background: linear-gradient(145deg, var(--accent-hover), var(--accent));
-  color: #1a1408;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
 }
 
 .card {
@@ -378,10 +424,10 @@ body {
 }
 
 .btn-primary {
-  background: linear-gradient(145deg, var(--accent-hover), var(--accent));
-  color: #1a1408;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
 }
-.btn-primary:hover { transform: translateY(-1px); }
+.btn-primary:hover { background: var(--btn-bg-hover); transform: translateY(-1px); }
 
 .btn-secondary {
   background: var(--bg-elevated);
